@@ -1,5 +1,6 @@
 import z, { positive } from "zod";
-import Product from "../models/product.model";
+import Product from "../models/product.model.js";
+import Cart from "../models/cart.model.js";
 
 
 
@@ -9,7 +10,7 @@ const cartValidator = z.object({
     items: z
     .array(
         z.object({
-            ProductId: z.string(),
+            productId: z.string(),
             quantity: z.number().int().positive(),
         })
     )

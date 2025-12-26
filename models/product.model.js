@@ -2,7 +2,7 @@ import mongoose from "mongoose";
 import { trim } from "zod";
 import { required } from "zod/mini";
 
-const productschema = new mongoose.Schema(
+const productSchema = new mongoose.Schema(
     {
         name: {
             type: String,
@@ -38,7 +38,7 @@ const productschema = new mongoose.Schema(
         },
     ],
     imageUrl: {
-        type: string,
+        type: String,
         trim: true,
     },
     },

@@ -4,8 +4,8 @@ import {optional, z} from "zod";
 //zod schema for validation
 const productValidator = z.object({
     name: z.string().min(2,"Product name is too short"),
-    price: z.string().positive("Price must be positive"),
-    stock: z.string().int().nonnegative(),
+    price: z.number().positive("Price must be positive"),
+    stock: z.number().int().nonnegative(),
     description: z.string().optional(),
     category: z.string().optional(),
     imageUrl: z.string().url().optional(),
@@ -74,7 +74,7 @@ export const updateProduct = async (req,res) => {
 };
 
 //delete product by id
-export const deleteProduct = async (req,req)=>{
+export const deleteProduct = async (req,res)=>{
     try{
         const product = await Product.findByIdAndDelete(req.params.id);
         if(!product) {

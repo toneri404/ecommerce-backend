@@ -7,7 +7,7 @@ const orderSchema = new mongoose.Schema({
         ref: "User",
         required: true,
     },
-    item: [
+    items: [
         {
           productId: {
             type: mongoose.Schema.Types.ObjectId,
@@ -57,6 +57,6 @@ orderSchema.pre("save",function(next){
     next();
 });
 
-const order = mongoose.model("Order".orderSchema);
+const Order = mongoose.model("Order", orderSchema);
 
-export default order;
+export default Order;
