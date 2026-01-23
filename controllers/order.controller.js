@@ -8,7 +8,7 @@ const orderValidator = z.object({
     items: z
     .array(
         z.object({
-            ProductId: z.string().min(1,"Product id is required"),
+            productId: z.string().min(1, "Product id is required"),
             quantity: z.number().int().positive("Quantity must be at least 1"),
             price: z.number().positive("Price must be positive"),
         })
@@ -24,7 +24,7 @@ const orderValidator = z.object({
 //get all orders
 export const getOrders = async (req,res)=>{
     try{
-        const orders = await Order.find().populate("userId").populate("item.productId");
+        const orders = await Order.find().populate("userId").populate("items.productId");
         res.status(200).json(orders);
     }catch(error){
         res.status(500).json({message: "Error fetching orders",error});
