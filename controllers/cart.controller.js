@@ -1,6 +1,6 @@
-import z, { positive } from "zod";
-import Product from "../models/product.model.js";
+import { z } from "zod";
 import Cart from "../models/cart.model.js";
+import Product from "../models/product.model.js";
 
 
 
@@ -11,7 +11,7 @@ const cartValidator = z.object({
     .array(
         z.object({
             productId: z.string(),
-            quantity: z.number().int().positive(),
+            quantity: z.coerce.number().int().positive(),
         })
     )
     .min(1,"Cart must contain at least one item"),
