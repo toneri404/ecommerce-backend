@@ -28,15 +28,13 @@ const userSchema = new mongoose.Schema({
 );
 
 //pre-save middleware to hash password
-userSchema.pre("save",async function (next){
-    if(!this.isModified("password")) return next();
+userSchema.pre("save",async function (){
+    if(!this.isModified("password")) return;
     this.password = await bcrypt.hash(this.password,6);
-    next();
 });
 
 //method to compare password during login
-userSchema.method.comparePassword = async function (candidatePassword){
-    return bcrypt.compare(candidatePassword,this.password);
+userSchema.methods.comparePassword = async function (candidatePassword) {
+  return bcrypt.compare(candidatePassword, this.password);
 };
-
 export default mongoose.model("User",userSchema);
